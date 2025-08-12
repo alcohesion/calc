@@ -6,7 +6,26 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.6;
+    line-.vacant-fee-item .unit-type {
+    font-weight: 500;
+    color: #92400e;
+    font-size: 0.9375rem;
+}
+
+.vacant-fee-item .unit-type.small {
+    font-weight: 500;
+    color: #78350f;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.vacant-fee-item .fee {
+    font-weight: 700;
+    color: #92400e;
+    font-size: 1rem;
+};
     color: #1f2937;
     background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
     font-weight: 400;
@@ -15,30 +34,30 @@ body {
 .container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 16px;
 }
 
 /* Header */
 header {
     text-align: center;
-    margin-bottom: 60px;
-    padding: 80px 0 60px;
+    margin-bottom: 32px;
+    padding: 40px 0 24px;
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
-    border-radius: 24px;
-    margin-top: 40px;
+    border-radius: 16px;
+    margin-top: 24px;
 }
 
 header h1 {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: #111827;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     letter-spacing: -0.02em;
 }
 
 .subtitle {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     color: #6b7280;
     font-weight: 400;
     letter-spacing: -0.01em;
@@ -48,55 +67,55 @@ header h1 {
 section {
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
-    margin-bottom: 40px;
-    padding: 48px;
-    border-radius: 20px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
 }
 
 h2 {
-    font-size: 2.25rem;
+    font-size: 1.875rem;
     color: #111827;
-    margin-bottom: 32px;
+    margin-bottom: 20px;
     font-weight: 600;
     letter-spacing: -0.02em;
 }
 
 h3 {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: #374151;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
 }
 
 h4 {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     color: #374151;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     font-weight: 500;
 }
 
 /* Methodology */
 .methodology-content {
-    line-height: 1.8;
+    line-height: 1.6;
 }
 
 .methodology-item {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .methodology-item p {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     color: #4b5563;
-    font-size: 1.0625rem;
+    font-size: 1rem;
 }
 
 .formula-box {
     background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-    border-radius: 16px;
-    padding: 32px;
-    margin-top: 32px;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
 }
 
 .formula-box h4 {
@@ -106,32 +125,32 @@ h4 {
 
 /* Base Prices */
 .base-prices {
-    margin-bottom: 48px;
+    margin-bottom: 20px;
 }
 
 .price-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
 }
 
 .price-input {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .price-input label {
     font-weight: 500;
     color: #374151;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
 }
 
 .price-input input {
-    padding: 16px 20px;
+    padding: 12px 16px;
     border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    font-size: 1rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
     font-weight: 500;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     background: white;
@@ -144,27 +163,60 @@ h4 {
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
+/* Vacant Fees Display */
+.vacant-fees {
+    margin-bottom: 20px;
+}
+
+.vacant-fees-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.vacant-fee-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 8px;
+    border: 1px solid #f59e0b;
+}
+
+.vacant-fee-item .unit-type {
+    font-weight: 500;
+    color: #92400e;
+    font-size: 0.875rem;
+}
+
+.vacant-fee-item .fee {
+    font-weight: 700;
+    color: #92400e;
+    font-size: 0.9375rem;
+}
+
 /* Portfolio Composition */
 .input-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
 }
 
 .unit-type {
     background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
-    padding: 32px;
-    border-radius: 16px;
+    padding: 20px;
+    border-radius: 12px;
     transition: transform 0.2s ease;
 }
 
 .unit-type:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .unit-type h4 {
     color: #111827;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     text-align: center;
     font-weight: 600;
 }
@@ -173,7 +225,7 @@ h4 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .input-row:last-child {
@@ -183,19 +235,20 @@ h4 {
 .input-row label {
     font-weight: 500;
     color: #4b5563;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
 }
 
 .input-row input {
-    width: 100px;
-    padding: 12px 16px;
+    width: 80px;
+    padding: 8px 12px;
     border: 2px solid #e5e7eb;
-    border-radius: 10px;
+    border-radius: 8px;
     text-align: center;
     font-weight: 500;
     transition: all 0.3s ease;
     background: white;
     font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
 }
 
 .input-row input:focus {
@@ -209,76 +262,76 @@ h4 {
     background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     color: white;
     border: none;
-    padding: 20px 48px;
-    font-size: 1.125rem;
+    padding: 14px 32px;
+    font-size: 1rem;
     font-weight: 600;
-    border-radius: 16px;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: block;
-    margin: 48px auto;
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+    margin: 24px auto;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2);
     font-family: 'Inter', sans-serif;
     letter-spacing: -0.01em;
 }
 
 .calculate-button:hover {
     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
 }
 
 /* Results */
 .results {
-    margin-top: 48px;
-    padding: 40px;
+    margin-top: 24px;
+    padding: 24px;
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    border-radius: 20px;
+    border-radius: 16px;
 }
 
 .summary {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .summary-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 24px;
+    padding: 14px 18px;
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 .label {
     font-weight: 500;
     color: #4b5563;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
 }
 
 .value {
     font-weight: 600;
     color: #111827;
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
 }
 
 .breakdown {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .breakdown-category {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
 }
 
 .breakdown-category h4 {
     color: #111827;
-    margin-bottom: 16px;
-    padding: 16px 24px;
+    margin-bottom: 12px;
+    padding: 12px 18px;
     background: white;
-    border-radius: 12px;
+    border-radius: 8px;
     font-weight: 600;
 }
 
@@ -286,10 +339,10 @@ h4 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 24px;
-    margin-bottom: 8px;
+    padding: 10px 18px;
+    margin-bottom: 6px;
     background: white;
-    border-radius: 10px;
+    border-radius: 6px;
     transition: background-color 0.2s ease;
 }
 
@@ -300,21 +353,23 @@ h4 {
 .breakdown-item span:first-child {
     color: #4b5563;
     font-weight: 500;
+    font-size: 0.875rem;
 }
 
 .breakdown-item span:last-child {
     font-weight: 600;
     color: #111827;
+    font-size: 0.9375rem;
 }
 
 .total {
     text-align: center;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: #111827;
-    padding: 32px;
+    padding: 20px;
     background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     color: white;
-    border-radius: 16px;
+    border-radius: 12px;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
