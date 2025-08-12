@@ -592,3 +592,71 @@ footer {
         margin-bottom: 16px;
     }
 }
+
+/* Per-unit fees styling */
+.per-unit-fees {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid #0284c7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.per-unit-fees h4 {
+    color: #0c4a6e;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.per-unit-fee-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.per-unit-fee-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.per-unit-fee-item .unit-type {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.per-unit-fee-item .fee-amount {
+    font-weight: 700;
+    color: #0284c7;
+}
+
+/* Pricing note styling */
+.pricing-note {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.pricing-note p {
+    margin: 8px 0;
+    color: #166534;
+}
+
+.pricing-note .highlight {
+    background: #22c55e;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Vacant item styling in breakdown */
+.breakdown-item.vacant {
+    opacity: 0.7;
+    font-style: italic;
+}

@@ -13,11 +13,11 @@ class LandlordPricingCalculator {
   }
 
   initializeEventListeners() {
-    // Price input listeners
-    const priceInputs = document.querySelectorAll('.price-input input');
-    priceInputs.forEach(input => {
-      input.addEventListener('input', () => this.updateExampleValues());
-    });
+    // Base fee input listener
+    const baseFeeInput = document.getElementById('base-fee');
+    if (baseFeeInput) {
+      baseFeeInput.addEventListener('input', () => this.updateExampleValues());
+    }
 
     // Calculate button
     document.getElementById('calculate-btn').addEventListener('click', () => this.calculate());
@@ -53,14 +53,19 @@ class LandlordPricingCalculator {
     occupiedInput.max = total;
   }
 
-  getBasePrices() {
+  getBaseFee() {
+    return parseFloat(document.getElementById('base-fee').value) || 65;
+  }
+
+  getRoomMultipliers() {
+    // Reasonable room type multipliers - much smaller differences
     return {
-      'single-room': parseFloat(document.getElementById('single-room-price').value) || 100,
-      'bedsitter': parseFloat(document.getElementById('bedsitter-price').value) || 200,
-      'studio': parseFloat(document.getElementById('studio-price').value) || 200,
-      'one-bedroom': parseFloat(document.getElementById('one-bedroom-price').value) || 300,
-      'two-bedroom': parseFloat(document.getElementById('two-bedroom-price').value) || 500,
-      'three-bedroom': parseFloat(document.getElementById('three-bedroom-price').value) || 700
+      'single-room': 1.0,      // Base multiplier
+      'bedsitter': 1.1,        // 10% more complex
+      'studio': 1.15,          // 15% more complex  
+      'one-bedroom': 1.2,      // 20% more complex
+      'two-bedroom': 1.3,      // 30% more complex
+      'three-bedroom': 1.4     // 40% more complex
     };
   }
 
@@ -96,55 +101,52 @@ class LandlordPricingCalculator {
   }
 
   /**
-   * Advanced Mathematical Pricing Model for Occupied Units
-   * Uses exponential decay with logarithmic scaling and occupancy optimization
+   * Universal Regression Formula for All Units
+   * Formula: Fee = BasePrice × RoomMultiplier × ScalingFactor × OccupancyFactor × ComplexityFactor
+   * Uses continuous mathematical functions - no hardcoded bands
    */
-  calculateOccupiedPricing(basePrice, totalUnits, occupiedUnits) {
-    if (totalUnits === 0) return basePrice;
+  calculateOccupiedPricing(unitType, totalUnits, occupiedUnits) {
+    if (occupiedUnits === 0) return 0;
 
-    const occupancyRate = occupiedUnits / totalUnits;
+    // Get the universal base fee from the form
+    const baseFee = this.getBaseFee();
 
-    // 1. Base service fee using square root scaling for diminishing complexity
-    const baseServiceFee = this.baseMultiplier * Math.sqrt(basePrice) * this.complexityFactor;
+    // Get the room multiplier for this unit type
+    const roomMultipliers = this.getRoomMultipliers();
+    const roomMultiplier = roomMultipliers[unitType] || 1.0;
 
-    // 2. Economy of scale using exponential decay
-    const economyDiscount = this.economyConstant * Math.exp(-totalUnits / 30);
+    // Hybrid scaling: Balance occupied units (management complexity) with total units (portfolio scale)
+    // Formula: EffectiveUnits = occupiedUnits × 0.7 + totalUnits × 0.3
+    const effectiveUnits = occupiedUnits * 0.7 + totalUnits * 0.3;
 
-    // 3. Portfolio efficiency using natural logarithm
-    const portfolioEfficiency = Math.max(0.1, 1 - (Math.log(totalUnits + 1) / Math.log(100)));
+    // Formula: ScalingFactor = A × e^(-effectiveUnits/B) + C × e^(-effectiveUnits/D) + E
+    const A = 3.6;   // Increased from 3.2
+    const B = 25;    // Much gentler exponential decay rate
+    const C = 0.7;   // Increased from 0.6
+    const D = 80;    // Very gentle long-term decay rate
+    const E = 0.25;  // Increased from 0.2
 
-    // 4. Occupancy optimization bonus
-    const occupancyMultiplier = Math.pow(occupancyRate, 2) * this.occupancyBonus + (1 - this.occupancyBonus);
+    const fastDecay = A * Math.exp(-effectiveUnits / B);
+    const slowDecay = C * Math.exp(-effectiveUnits / D);
 
-    // Calculate dynamic service fee
-    let serviceFee = baseServiceFee + economyDiscount;
-    serviceFee *= portfolioEfficiency;
-    serviceFee *= occupancyMultiplier;
+    const scalingFactor = fastDecay + slowDecay + E;    // Occupancy ratio factor - rewards high occupancy  
+    // Formula: OccupancyFactor = 0.85 + (occupancyRatio × 0.25)
+    const occupancyRatio = totalUnits > 0 ? occupiedUnits / totalUnits : 1.0;
+    const occupancyFactor = 0.85 + (occupancyRatio * 0.25);
 
-    // Apply bounds
-    serviceFee = Math.max(this.minServiceFee, Math.min(this.maxServiceFee, serviceFee));
+    // Simplified complexity adjustment - less aggressive reduction
+    // Formula: ComplexityFactor = 1 - (ln(occupiedUnits + 1) / 30)
+    const complexityFactor = Math.max(0.7, 1 - (Math.log(occupiedUnits + 1) / 30));
 
-    return Math.round((basePrice + serviceFee) * 100) / 100;
-  }
+    const finalFee = baseFee * roomMultiplier * scalingFactor * occupancyFactor * complexityFactor;
 
-  /**
-   * Simplified Pricing Model for Vacant Units
-   * Uses fixed base fees (20-100 KES) with minimal scaling
+    return Math.round(finalFee * 100) / 100;
+  }    /**
+   * Simplified Formula for Vacant Units - Set to Zero
+   * Only occupied units are charged, vacant units are free
    */
   calculateVacantPricing(unitType, totalUnits, occupiedUnits) {
-    const vacantBaseFees = this.getVacantBaseFees();
-    const vacantBasePrice = vacantBaseFees[unitType];
-
-    if (totalUnits === 0) return vacantBasePrice;
-
-    // Simple scaling for vacant units - much less than occupied units
-    const scalingFactor = Math.max(0.1, 1 - (Math.log(totalUnits + 1) / Math.log(200)));
-    const economyDiscount = 5 * Math.exp(-totalUnits / 50); // Smaller economy discount
-
-    let serviceFee = economyDiscount * scalingFactor;
-    serviceFee = Math.max(0, Math.min(5, serviceFee)); // Cap at 5 KES max
-
-    return Math.round((vacantBasePrice + serviceFee) * 100) / 100;
+    return 0; // No charges for vacant units
   }
 
   // Legacy method for backward compatibility - now uses new pricing models
@@ -164,7 +166,6 @@ class LandlordPricingCalculator {
   }
 
   calculate() {
-    const basePrices = this.getBasePrices();
     const portfolio = this.getPortfolioData();
 
     // Calculate total units and occupancy
@@ -176,35 +177,34 @@ class LandlordPricingCalculator {
       return;
     }
 
-    // Calculate breakdown using advanced pricing model
+    // Calculate breakdown using reasonable pricing model
     const breakdown = {};
     let grandTotal = 0;
     let totalVacant = 0;
-    let avgScalingFee = 0;
-    let scalingFeeCount = 0;
+    let avgManagementFee = 0;
+    let managementFeeCount = 0;
 
     Object.keys(portfolio).forEach(unitType => {
       const data = portfolio[unitType];
-      const basePrice = basePrices[unitType];
 
       if (data.total > 0) {
         // Calculate prices using new pricing models
-        const occupiedPrice = this.calculateOccupiedPricing(basePrice, totalUnits, totalOccupied);
+        const occupiedFee = this.calculateOccupiedPricing(unitType, totalUnits, totalOccupied);
         const vacantPrice = this.calculateVacantPricing(unitType, totalUnits, totalOccupied);
 
-        const occupiedTotal = occupiedPrice * data.occupied;
+        const occupiedTotal = occupiedFee * data.occupied;
         const vacantTotal = vacantPrice * data.vacant;
 
-        // Track average scaling fee for display (occupied units only)
+        // Track average management fee for display (occupied units only)
         if (data.occupied > 0) {
-          avgScalingFee += (occupiedPrice - basePrice) * data.occupied;
-          scalingFeeCount += data.occupied;
+          avgManagementFee += occupiedFee * data.occupied;
+          managementFeeCount += data.occupied;
         }
 
         breakdown[unitType] = {
           occupied: {
             count: data.occupied,
-            feePerUnit: occupiedPrice,
+            feePerUnit: occupiedFee,
             total: occupiedTotal
           },
           vacant: {
@@ -218,15 +218,38 @@ class LandlordPricingCalculator {
         grandTotal += occupiedTotal + vacantTotal;
         totalVacant += data.vacant;
       }
-    }); const averageScalingFee = scalingFeeCount > 0 ? avgScalingFee / scalingFeeCount : 0;
-    this.displayResults(totalUnits, averageScalingFee, totalVacant, breakdown, grandTotal);
+    }); const averageManagementFee = managementFeeCount > 0 ? avgManagementFee / managementFeeCount : 0;
+    this.displayResults(totalUnits, averageManagementFee, totalVacant, breakdown, grandTotal);
   }
 
-  displayResults(totalUnits, scalingFee, totalVacant, breakdown, grandTotal) {
+  displayResults(totalUnits, managementFee, totalVacant, breakdown, grandTotal) {
+    // Calculate total occupied units
+    const totalOccupied = Object.values(breakdown).reduce((sum, data) => sum + data.occupied.count, 0);
+
     // Update summary
     document.getElementById('total-units').textContent = totalUnits;
-    document.getElementById('scaling-fee').textContent = `KES ${scalingFee.toFixed(2)}`;
+    document.getElementById('total-occupied').textContent = totalOccupied;
     document.getElementById('total-vacant').textContent = totalVacant;
+
+    // Update per-unit fees breakdown
+    const perUnitFeesDiv = document.getElementById('per-unit-fees');
+    perUnitFeesDiv.innerHTML = '<h4>Unit Charges by Type:</h4>';
+
+    Object.keys(breakdown).forEach(unitType => {
+      const data = breakdown[unitType];
+      if (data.occupied.count > 0) {
+        const unitTypeName = this.formatUnitTypeName(unitType);
+        const feePerUnit = data.occupied.feePerUnit;
+
+        const feeItem = document.createElement('div');
+        feeItem.className = 'per-unit-fee-item';
+        feeItem.innerHTML = `
+          <span class="unit-type">${unitTypeName} unit charge:</span>
+          <span class="fee-amount">KES ${feePerUnit.toFixed(2)}</span>
+        `;
+        perUnitFeesDiv.appendChild(feeItem);
+      }
+    });
 
     // Update breakdown
     const breakdownDiv = document.getElementById('breakdown');
@@ -247,9 +270,9 @@ class LandlordPricingCalculator {
                     </div>
                 ` : ''}
                 ${data.vacant.count > 0 ? `
-                    <div class="breakdown-item">
+                    <div class="breakdown-item vacant">
                         <span>${unitTypeName} (vacant) × ${data.vacant.count}:</span>
-                        <span>KES ${data.vacant.total.toFixed(2)}</span>
+                        <span>KES 0.00 (FREE)</span>
                     </div>
                 ` : ''}
             `;
@@ -329,7 +352,6 @@ class LandlordPricingCalculator {
   }
 
   updateExampleValues() {
-    const basePrices = this.getBasePrices();
     const examples = [
       { // Example 1
         portfolio: {
@@ -379,8 +401,8 @@ class LandlordPricingCalculator {
     examples.forEach((example, index) => {
       const totalOccupied = Object.values(example.portfolio).reduce((sum, data) => sum + data.occupied, 0);
       let grandTotal = 0;
-      let avgScalingFee = 0;
-      let scalingFeeCount = 0;
+      let avgManagementFee = 0;
+      let managementFeeCount = 0;
 
       const exampleCard = document.querySelectorAll('.example-card')[index];
       const breakdownItems = exampleCard.querySelectorAll('.breakdown-item');
@@ -388,15 +410,14 @@ class LandlordPricingCalculator {
 
       Object.keys(example.portfolio).forEach(unitType => {
         const data = example.portfolio[unitType];
-        const basePrice = basePrices[unitType];
 
         if (data.occupied > 0) {
-          const occupiedPrice = this.calculateOccupiedPricing(basePrice, example.totalUnits, totalOccupied);
-          const occupiedTotal = occupiedPrice * data.occupied;
+          const occupiedFee = this.calculateOccupiedPricing(unitType, example.totalUnits, totalOccupied);
+          const occupiedTotal = occupiedFee * data.occupied;
           grandTotal += occupiedTotal;
 
-          avgScalingFee += (occupiedPrice - basePrice) * data.occupied;
-          scalingFeeCount += data.occupied;
+          avgManagementFee += occupiedFee * data.occupied;
+          managementFeeCount += data.occupied;
 
           if (breakdownItems[itemIndex]) {
             const spans = breakdownItems[itemIndex].querySelectorAll('span');
@@ -420,12 +441,24 @@ class LandlordPricingCalculator {
         }
       });
 
-      const averageScalingFee = scalingFeeCount > 0 ? avgScalingFee / scalingFeeCount : 0;
+      const averageManagementFee = managementFeeCount > 0 ? avgManagementFee / managementFeeCount : 0;
 
-      // Update scaling fee
-      const scalingFeeElement = exampleCard.querySelector('.example-details p strong');
-      if (scalingFeeElement && scalingFeeElement.parentNode) {
-        scalingFeeElement.parentNode.innerHTML = `<strong>Avg Service Fee:</strong> KES ${averageScalingFee.toFixed(2)} per unit`;
+      // Update unit charges display - show charges for each unit type that has occupied units
+      const managementFeeElement = exampleCard.querySelector('.example-details p strong');
+      if (managementFeeElement && managementFeeElement.parentNode) {
+        let unitChargesHtml = '';
+
+        Object.keys(example.portfolio).forEach(unitType => {
+          const data = example.portfolio[unitType];
+          if (data.occupied > 0) {
+            const occupiedFee = this.calculateOccupiedPricing(unitType, example.totalUnits, totalOccupied);
+            const unitTypeName = this.formatUnitTypeName(unitType);
+            if (unitChargesHtml) unitChargesHtml += '<br>';
+            unitChargesHtml += `<strong>${unitTypeName} unit charge:</strong> KES ${occupiedFee.toFixed(2)}`;
+          }
+        });
+
+        managementFeeElement.parentNode.innerHTML = unitChargesHtml;
       }
 
       // Update total

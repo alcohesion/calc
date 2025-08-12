@@ -21,39 +21,49 @@
     <section class="methodology">
       <h2>Calculation Methodology</h2>
       <div class="methodology-content">
-        <p>This advanced pricing system calculates monthly charges for landlords using a dual pricing structure that
-          treats occupied and vacant units differently, reflecting real-world property management costs and operational
-          complexities.</p>
+        <p>This advanced pricing system calculates monthly charges for landlords using a sophisticated mathematical
+          model that balances management complexity with portfolio scale economies, providing fair and competitive
+          pricing for property management services.</p>
 
         <div class="methodology-item">
-          <h3>1. Dual Base Fee Structure</h3>
-          <p><strong>Occupied Units:</strong> Use adjustable base fees that reflect rental market values and management
-            complexity. These fees are customizable to accommodate different market conditions and service levels.</p>
-          <p><strong>Vacant Units:</strong> Use fixed base fees ranging from KES 20-100 based on unit type, reflecting
-            the actual cost of maintaining, marketing, and preparing vacant properties for new tenants.</p>
+          <h3>1. Dual Pricing Structure</h3>
+          <p><strong>Occupied Units:</strong> Charged using a universal regression formula that considers portfolio
+            size, room type, occupancy rates, and management complexity. Fees scale dynamically based on your
+            specific portfolio composition.</p>
+          <p><strong>Vacant Units:</strong> <span style="color: #28a745; font-weight: bold;">FREE</span> - No charges
+            for vacant units! We believe you shouldn't pay management fees for units that aren't generating income.</p>
         </div>
 
         <div class="methodology-item">
-          <h3>2. Advanced Mathematical Scaling</h3>
-          <p><strong>For Occupied Units:</strong> A sophisticated scaling model using exponential decay and logarithmic
-            functions: <strong>BasePrice + (ServiceFee + EconomyDiscount) × PortfolioEfficiency ×
-              OccupancyBonus</strong>. This provides significant economies of scale for larger portfolios.</p>
-          <p><strong>For Vacant Units:</strong> A simplified scaling model with minimal adjustments to keep costs
-            reasonable: <strong>FixedBaseFee + MinimalScaling(max 5 KES)</strong>. This ensures vacant unit costs remain
-            within the 20-105 KES range regardless of portfolio size.</p>
+          <h3>2. Hybrid Scaling Formula</h3>
+          <p><strong>Core Formula:</strong> Fee = BasePrice × RoomMultiplier × ScalingFactor × OccupancyFactor ×
+            ComplexityFactor</p>
+          <p><strong>Hybrid Scaling:</strong> EffectiveUnits = (OccupiedUnits × 0.7) + (TotalUnits × 0.3)</p>
+          <p>This balanced approach gives 70% weight to management complexity (occupied units) and 30% weight to
+            portfolio scale economies (total units), ensuring fair pricing regardless of vacancy rates.</p>
+          <p><strong>Scaling Factor:</strong> Uses dual exponential decay: 3.6×e^(-EffectiveUnits/25) +
+            0.7×e^(-EffectiveUnits/80) + 0.25</p>
         </div>
 
         <div class="methodology-item">
-          <h3>3. Portfolio Optimization Features</h3>
-          <p>The system includes occupancy rate bonuses, portfolio efficiency calculations, and economy of scale
-            benefits that reward well-managed properties and larger portfolios. Higher occupancy rates result in lower
-            per-unit costs for the entire portfolio.</p>
+          <h3>3. Advanced Optimization Features</h3>
+          <p><strong>Room Type Multipliers:</strong> Automatically calculated based on your base prices using the
+            formula: 0.6 + (BasePrice/500), capped at 1.6x for premium units.</p>
+          <p><strong>Occupancy Rewards:</strong> Higher occupancy rates (occupied/total ratio) provide bonus discounts,
+            encouraging efficient property management.</p>
+          <p><strong>Complexity Adjustment:</strong> Accounts for the logarithmic increase in management complexity
+            as occupied units grow, with a floor of 70% to ensure reasonable pricing.</p>
         </div>
 
         <div class="formula-box">
-          <h4>Final Pricing Structure</h4>
-          <p><strong>Occupied Unit Fee = Adjustable Base Price + Advanced Scaling Model</strong></p>
-          <p><strong>Vacant Unit Fee = Fixed Base Fee (20-100 KES) + Minimal Scaling (≤5 KES)</strong></p>
+          <h4>Universal Mathematical Model</h4>
+          <p><strong>Hybrid Scaling:</strong> EffectiveUnits = (OccupiedUnits × 0.7) + (TotalUnits × 0.3)</p>
+          <p><strong>Adjustable Base Fee:</strong> Single base fee that applies to all unit types</p>
+          <p><strong>Room Multipliers:</strong> Single Room (1.0x), Bedsitter (1.1x), Studio (1.15x), One Bedroom
+            (1.2x), Two Bedroom (1.3x), Three Bedroom+ (1.4x)</p>
+          <p><strong>Scaling Factor:</strong> 3.6×e^(-EffectiveUnits/25) + 0.7×e^(-EffectiveUnits/80) + 0.25</p>
+          <p><strong>Occupancy Bonus:</strong> 0.85 + (OccupancyRatio × 0.25)</p>
+          <p><strong>Complexity Factor:</strong> max(0.7, 1 - ln(OccupiedUnits + 1)/30)</p>
         </div>
       </div>
     </section>
@@ -62,62 +72,22 @@
       <h2>Interactive Calculator</h2>
 
       <div class="base-prices">
-        <h3>Base Unit Prices (KES) - Occupied Units</h3>
+        <h3>Universal Base Fee (KES)</h3>
         <div class="price-grid">
           <div class="price-input">
-            <label for="single-room-price">Single Room:</label>
-            <input type="number" id="single-room-price" value="100" min="0" step="10">
-          </div>
-          <div class="price-input">
-            <label for="bedsitter-price">Bedsitter:</label>
-            <input type="number" id="bedsitter-price" value="200" min="0" step="10">
-          </div>
-          <div class="price-input">
-            <label for="studio-price">Studio:</label>
-            <input type="number" id="studio-price" value="200" min="0" step="10">
-          </div>
-          <div class="price-input">
-            <label for="one-bedroom-price">One Bedroom:</label>
-            <input type="number" id="one-bedroom-price" value="300" min="0" step="10">
-          </div>
-          <div class="price-input">
-            <label for="two-bedroom-price">Two Bedroom:</label>
-            <input type="number" id="two-bedroom-price" value="500" min="0" step="10">
-          </div>
-          <div class="price-input">
-            <label for="three-bedroom-price">Three Bedroom+:</label>
-            <input type="number" id="three-bedroom-price" value="700" min="0" step="10">
+            <label for="base-fee">Base Fee for All Units:</label>
+            <input type="number" id="base-fee" value="65" min="10" max="500" step="5">
+            <small>This base fee applies to all unit types and is modified by room multipliers</small>
           </div>
         </div>
       </div>
 
       <div class="vacant-fees">
-        <h3>Fixed Base Fees for Vacant Units (KES)</h3>
-        <div class="vacant-fees-display">
-          <div class="vacant-fee-item">
-            <span class="unit-type small">Single Room:</span>
-            <span class="fee">KES 20</span>
-          </div>
-          <div class="vacant-fee-item">
-            <span class="unit-type small">Bedsitter:</span>
-            <span class="fee">KES 30</span>
-          </div>
-          <div class="vacant-fee-item">
-            <span class="unit-type small">Studio:</span>
-            <span class="fee">KES 35</span>
-          </div>
-          <div class="vacant-fee-item">
-            <span class="unit-type small">1 Bedroom:</span>
-            <span class="fee">KES 50</span>
-          </div>
-          <div class="vacant-fee-item">
-            <span class="unit-type small">2 Bedroom:</span>
-            <span class="fee">KES 75</span>
-          </div>
-          <div class="vacant-fee-item">
-            <span class="unit-type small">3 Bedroom+:</span>
-            <span class="fee">KES 100</span>
-          </div>
+        <h3>Pricing Structure</h3>
+        <div class="pricing-note">
+          <p><strong>Occupied Units:</strong> Charged based on portfolio size and room type using advanced mathematical
+            scaling.</p>
+          <p><strong>Vacant Units:</strong> <span class="highlight">FREE</span> - No charges for vacant units!</p>
         </div>
       </div>
 
@@ -208,13 +178,18 @@
             <span id="total-units" class="value">0</span>
           </div>
           <div class="summary-item">
-            <span class="label">Scaling Fee per Unit:</span>
-            <span id="scaling-fee" class="value">KES 0.00</span>
+            <span class="label">Total Occupied Units:</span>
+            <span id="total-occupied" class="value">0</span>
           </div>
           <div class="summary-item">
             <span class="label">Total Vacant Units:</span>
             <span id="total-vacant" class="value">0</span>
           </div>
+        </div>
+
+        <div class="per-unit-fees" id="per-unit-fees">
+          <h4>Unit Charges by Type:</h4>
+          <!-- Per-unit fees will be populated by JavaScript -->
         </div>
 
         <div class="breakdown" id="breakdown">
@@ -223,6 +198,10 @@
 
         <div class="total">
           <strong>Total Monthly Charge: <span id="grand-total">KES 0.00</span></strong>
+        </div>
+
+        <div class="pricing-note">
+          <p><em>Note: Only occupied units are charged. Vacant units incur no fees.</em></p>
         </div>
       </div>
     </section>
@@ -241,7 +220,7 @@
             For the bedsitters, one unit is occupied and one is vacant.
           </p>
           <div class="example-details">
-            <p><strong>Scaling Fee:</strong> KES 2.45 per unit</p>
+            <p><strong>Single Room unit charge:</strong> KES 102.45</p>
             <div class="example-breakdown">
               <div class="breakdown-item">
                 <span>Single Room (occupied) × 2:</span>
@@ -276,7 +255,8 @@
             are occupied with one vacant, and both studio units are occupied.
           </p>
           <div class="example-details">
-            <p><strong>Scaling Fee:</strong> KES 2.23 per unit</p>
+            <p><strong>One Bedroom unit charge:</strong> KES 302.23<br><strong>Two Bedroom unit charge:</strong> KES
+              502.23<br><strong>Studio unit charge:</strong> KES 202.23</p>
             <div class="example-breakdown">
               <div class="breakdown-item">
                 <span>One Bedroom (occupied) × 3:</span>
@@ -316,7 +296,9 @@
             with one vacant, and both three-bedroom units are occupied.
           </p>
           <div class="example-details">
-            <p><strong>Scaling Fee:</strong> KES 2.00 per unit</p>
+            <p><strong>Single Room unit charge:</strong> KES 102.00<br><strong>Bedsitter unit charge:</strong> KES
+              202.00<br><strong>One Bedroom unit charge:</strong> KES 302.00<br><strong>Three Bedroom+ unit
+                charge:</strong> KES 702.00</p>
             <div class="example-breakdown">
               <div class="breakdown-item">
                 <span>Single Room (occupied) × 6:</span>
@@ -364,7 +346,9 @@
             three-bedroom units are occupied with one vacant.
           </p>
           <div class="example-details">
-            <p><strong>Scaling Fee:</strong> KES 2.11 per unit</p>
+            <p><strong>Studio unit charge:</strong> KES 202.11<br><strong>One Bedroom unit charge:</strong> KES
+              302.11<br><strong>Two Bedroom unit charge:</strong> KES 502.11<br><strong>Three Bedroom+ unit
+                charge:</strong> KES 702.11</p>
             <div class="example-breakdown">
               <div class="breakdown-item">
                 <span>Studio (occupied) × 2:</span>
@@ -413,7 +397,9 @@
             are occupied.
           </p>
           <div class="example-details">
-            <p><strong>Scaling Fee:</strong> KES 1.84 per unit</p>
+            <p><strong>Single Room unit charge:</strong> KES 101.84<br><strong>Bedsitter unit charge:</strong> KES
+              201.84<br><strong>One Bedroom unit charge:</strong> KES 301.84<br><strong>Two Bedroom unit
+                charge:</strong> KES 501.84<br><strong>Three Bedroom+ unit charge:</strong> KES 701.84</p>
             <div class="example-breakdown">
               <div class="breakdown-item">
                 <span>Single Room (occupied) × 12:</span>
