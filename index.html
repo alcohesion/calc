@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlord Pricing Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Landlord Pricing Calculator</h1>
+      <p class="subtitle">Professional property management fee calculation system</p>
+    </header>
+
+    <section class="methodology">
+      <h2>Calculation Methodology</h2>
+      <div class="methodology-content">
+        <p>This pricing system calculates monthly charges for landlords based on their property portfolio composition
+          and occupancy rates. The methodology incorporates three key components:</p>
+
+        <div class="methodology-item">
+          <h3>1. Base Unit Fees</h3>
+          <p>Each unit type has a predetermined base fee that reflects the management complexity and market positioning.
+            These fees are adjustable to accommodate different market conditions and service levels.</p>
+        </div>
+
+        <div class="methodology-item">
+          <h3>2. Portfolio Scaling Fee</h3>
+          <p>A dynamic scaling fee is applied to each unit using a tiered approach that provides significant economies
+            of scale.
+            For small portfolios (1-10 units), the formula is <strong>f₀ / (1 + β × √total_units)</strong>.
+            For medium portfolios (11-50 units), it uses <strong>f₀ / (1 + β × ln(total_units) × 2)</strong>.
+            For large portfolios (50+ units), it applies <strong>f₀ / (1 + β × ln(total_units) × 3)</strong>,
+            where f₀ = 3 and β = 0.1. This tiered approach ensures that larger portfolios benefit from substantial
+            cost reductions per unit, reflecting operational efficiencies and bulk management advantages.</p>
+        </div>
+
+        <div class="methodology-item">
+          <h3>3. Vacancy Adjustment</h3>
+          <p>Vacant units incur an additional fixed fee of KES 20 to account for increased marketing efforts, property
+            maintenance during vacancy periods, and revenue optimization activities required to secure new tenants.</p>
+        </div>
+
+        <div class="formula-box">
+          <h4>Final Unit Fee Calculation</h4>
+          <p><strong>Unit Fee = Base Type Fee + Scaling Fee + Vacancy Adjustment (if applicable)</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator">
+      <h2>Interactive Calculator</h2>
+
+      <div class="base-prices">
+        <h3>Base Unit Prices (KES)</h3>
+        <div class="price-grid">
+          <div class="price-input">
+            <label for="single-room-price">Single Room:</label>
+            <input type="number" id="single-room-price" value="100" min="0" step="10">
+          </div>
+          <div class="price-input">
+            <label for="bedsitter-price">Bedsitter:</label>
+            <input type="number" id="bedsitter-price" value="200" min="0" step="10">
+          </div>
+          <div class="price-input">
+            <label for="studio-price">Studio:</label>
+            <input type="number" id="studio-price" value="200" min="0" step="10">
+          </div>
+          <div class="price-input">
+            <label for="one-bedroom-price">One Bedroom:</label>
+            <input type="number" id="one-bedroom-price" value="300" min="0" step="10">
+          </div>
+          <div class="price-input">
+            <label for="two-bedroom-price">Two Bedroom:</label>
+            <input type="number" id="two-bedroom-price" value="500" min="0" step="10">
+          </div>
+          <div class="price-input">
+            <label for="three-bedroom-price">Three Bedroom+:</label>
+            <input type="number" id="three-bedroom-price" value="700" min="0" step="10">
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-inputs">
+        <h3>Portfolio Composition</h3>
+        <div class="input-grid">
+          <div class="unit-type">
+            <h4>Single Room</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="single-room-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="single-room-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="unit-type">
+            <h4>Bedsitter</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="bedsitter-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="bedsitter-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="unit-type">
+            <h4>Studio</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="studio-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="studio-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="unit-type">
+            <h4>One Bedroom</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="one-bedroom-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="one-bedroom-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="unit-type">
+            <h4>Two Bedroom</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="two-bedroom-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="two-bedroom-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="unit-type">
+            <h4>Three Bedroom+</h4>
+            <div class="input-row">
+              <label>Total Units:</label>
+              <input type="number" id="three-bedroom-total" value="0" min="0" max="100">
+            </div>
+            <div class="input-row">
+              <label>Occupied Units:</label>
+              <input type="number" id="three-bedroom-occupied" value="0" min="0" max="100">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="calculate-btn" class="calculate-button">Calculate Monthly Charge</button>
+
+      <div id="results" class="results" style="display: none;">
+        <h3>Calculation Results</h3>
+        <div class="summary">
+          <div class="summary-item">
+            <span class="label">Total Portfolio Units:</span>
+            <span id="total-units" class="value">0</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Scaling Fee per Unit:</span>
+            <span id="scaling-fee" class="value">KES 0.00</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Total Vacant Units:</span>
+            <span id="total-vacant" class="value">0</span>
+          </div>
+        </div>
+
+        <div class="breakdown" id="breakdown">
+          <!-- Breakdown will be populated by JavaScript -->
+        </div>
+
+        <div class="total">
+          <strong>Total Monthly Charge: <span id="grand-total">KES 0.00</span></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples">
+      <h2>Worked Examples</h2>
+      <div class="examples-container">
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Small Portfolio</h3>
+            <span class="example-number">01</span>
+          </div>
+          <p class="example-description">
+            This portfolio consists of three single rooms and two bedsitters totaling five units.
+            Of the single rooms, two are currently occupied while one remains vacant.
+            For the bedsitters, one unit is occupied and one is vacant.
+          </p>
+          <div class="example-details">
+            <p><strong>Scaling Fee:</strong> KES 2.45 per unit</p>
+            <div class="example-breakdown">
+              <div class="breakdown-item">
+                <span>Single Room (occupied) × 2:</span>
+                <span>KES 204.90</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Single Room (vacant) × 1:</span>
+                <span>KES 122.45</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (occupied) × 1:</span>
+                <span>KES 202.45</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (vacant) × 1:</span>
+                <span>KES 222.45</span>
+              </div>
+            </div>
+            <div class="example-total"><strong>Total: KES 752.25</strong></div>
+          </div>
+          <button class="load-example" data-example="1">Load Example</button>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Medium Portfolio</h3>
+            <span class="example-number">02</span>
+          </div>
+          <p class="example-description">
+            This medium-sized portfolio contains four one-bedroom units, six two-bedroom units, and two studios,
+            totaling twelve units. Three one-bedroom units are occupied with one vacant, five two-bedroom units
+            are occupied with one vacant, and both studio units are occupied.
+          </p>
+          <div class="example-details">
+            <p><strong>Scaling Fee:</strong> KES 2.23 per unit</p>
+            <div class="example-breakdown">
+              <div class="breakdown-item">
+                <span>One Bedroom (occupied) × 3:</span>
+                <span>KES 906.69</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (vacant) × 1:</span>
+                <span>KES 322.23</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (occupied) × 5:</span>
+                <span>KES 2,511.15</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (vacant) × 1:</span>
+                <span>KES 522.23</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Studio (occupied) × 2:</span>
+                <span>KES 404.46</span>
+              </div>
+            </div>
+            <div class="example-total"><strong>Total: KES 4,666.76</strong></div>
+          </div>
+          <button class="load-example" data-example="2">Load Example</button>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Large Portfolio</h3>
+            <span class="example-number">03</span>
+          </div>
+          <p class="example-description">
+            This large portfolio comprises eight single rooms, ten bedsitters, five one-bedroom units,
+            and two three-bedroom units, totaling twenty-five units. Six single rooms are occupied with
+            two vacant, eight bedsitters are occupied with two vacant, four one-bedroom units are occupied
+            with one vacant, and both three-bedroom units are occupied.
+          </p>
+          <div class="example-details">
+            <p><strong>Scaling Fee:</strong> KES 2.00 per unit</p>
+            <div class="example-breakdown">
+              <div class="breakdown-item">
+                <span>Single Room (occupied) × 6:</span>
+                <span>KES 612.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Single Room (vacant) × 2:</span>
+                <span>KES 244.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (occupied) × 8:</span>
+                <span>KES 1,616.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (vacant) × 2:</span>
+                <span>KES 444.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (occupied) × 4:</span>
+                <span>KES 1,208.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (vacant) × 1:</span>
+                <span>KES 322.00</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Three Bedroom+ (occupied) × 2:</span>
+                <span>KES 1,404.00</span>
+              </div>
+            </div>
+            <div class="example-total"><strong>Total: KES 5,850.00</strong></div>
+          </div>
+          <button class="load-example" data-example="3">Load Example</button>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <h3>High-End Portfolio</h3>
+            <span class="example-number">04</span>
+          </div>
+          <p class="example-description">
+            This high-end portfolio includes two studios, four one-bedroom units, eight two-bedroom units,
+            and four three-bedroom units, totaling eighteen units. Both studios are occupied, three one-bedroom
+            units are occupied with one vacant, six two-bedroom units are occupied with two vacant, and three
+            three-bedroom units are occupied with one vacant.
+          </p>
+          <div class="example-details">
+            <p><strong>Scaling Fee:</strong> KES 2.11 per unit</p>
+            <div class="example-breakdown">
+              <div class="breakdown-item">
+                <span>Studio (occupied) × 2:</span>
+                <span>KES 404.22</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (occupied) × 3:</span>
+                <span>KES 906.33</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (vacant) × 1:</span>
+                <span>KES 322.11</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (occupied) × 6:</span>
+                <span>KES 3,012.66</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (vacant) × 2:</span>
+                <span>KES 1,044.22</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Three Bedroom+ (occupied) × 3:</span>
+                <span>KES 2,106.33</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Three Bedroom+ (vacant) × 1:</span>
+                <span>KES 722.11</span>
+              </div>
+            </div>
+            <div class="example-total"><strong>Total: KES 8,517.98</strong></div>
+          </div>
+          <button class="load-example" data-example="4">Load Example</button>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Very Large Portfolio</h3>
+            <span class="example-number">05</span>
+          </div>
+          <p class="example-description">
+            This extensive portfolio contains fifteen single rooms, twelve bedsitters, eight one-bedroom units,
+            three two-bedroom units, and two three-bedroom units, totaling forty units. Twelve single rooms are
+            occupied with three vacant, ten bedsitters are occupied with two vacant, seven one-bedroom units are
+            occupied with one vacant, two two-bedroom units are occupied with one vacant, and both three-bedroom units
+            are occupied.
+          </p>
+          <div class="example-details">
+            <p><strong>Scaling Fee:</strong> KES 1.84 per unit</p>
+            <div class="example-breakdown">
+              <div class="breakdown-item">
+                <span>Single Room (occupied) × 12:</span>
+                <span>KES 1,220.08</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Single Room (vacant) × 3:</span>
+                <span>KES 365.52</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (occupied) × 10:</span>
+                <span>KES 2,018.40</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Bedsitter (vacant) × 2:</span>
+                <span>KES 443.68</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (occupied) × 7:</span>
+                <span>KES 2,112.88</span>
+              </div>
+              <div class="breakdown-item">
+                <span>One Bedroom (vacant) × 1:</span>
+                <span>KES 321.84</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (occupied) × 2:</span>
+                <span>KES 1,003.68</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Two Bedroom (vacant) × 1:</span>
+                <span>KES 521.84</span>
+              </div>
+              <div class="breakdown-item">
+                <span>Three Bedroom+ (occupied) × 2:</span>
+                <span>KES 1,403.68</span>
+              </div>
+            </div>
+            <div class="example-total"><strong>Total: KES 9,411.60</strong></div>
+          </div>
+          <button class="load-example" data-example="5">Load Example</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Landlord Pricing Calculator. Professional property management solutions.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
