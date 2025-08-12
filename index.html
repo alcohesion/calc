@@ -19,51 +19,93 @@
     </header>
 
     <section class="methodology">
-      <h2>Calculation Methodology</h2>
+      <h2>Advanced Pricing Methodology</h2>
       <div class="methodology-content">
-        <p>This advanced pricing system calculates monthly charges for landlords using a sophisticated mathematical
-          model that balances management complexity with portfolio scale economies, providing fair and competitive
-          pricing for property management services.</p>
+        <p>Our state-of-the-art pricing system employs a <strong>Hybrid Portfolio-Scale Algorithm</strong> that
+          eliminates cross-contamination between unit types while providing substantial portfolio scale benefits.
+          This ensures consistent, fair, and competitive pricing for professional property management services.</p>
 
         <div class="methodology-item">
-          <h3>1. Dual Pricing Structure</h3>
-          <p><strong>Occupied Units:</strong> Charged using a universal regression formula that considers portfolio
-            size, room type, occupancy rates, and management complexity. Fees scale dynamically based on your
-            specific portfolio composition.</p>
-          <p><strong>Vacant Units:</strong> <span style="color: #28a745; font-weight: bold;">FREE</span> - No charges
-            for vacant units! We believe you shouldn't pay management fees for units that aren't generating income.</p>
+          <h3>1. Independent Unit Type Calculations</h3>
+          <p><strong>Zero Cross-Influence:</strong> Each unit type is calculated independently to ensure consistent
+            pricing. A Three Bedroom+ unit costs the same whether you manage 1 or 1000 other unit types.</p>
+          <p><strong>Occupied Units:</strong> Charged using advanced mathematical modeling with room-specific
+            scaling adjustments and portfolio scale benefits.</p>
+          <p><strong>Vacant Units:</strong> <span style="color: #28a745; font-weight: bold;">100% FREE</span> -
+            Zero charges for vacant units. Pay only for income-generating properties.</p>
         </div>
 
         <div class="methodology-item">
-          <h3>2. Hybrid Scaling Formula</h3>
-          <p><strong>Core Formula:</strong> Fee = BasePrice × RoomMultiplier × ScalingFactor × OccupancyFactor ×
-            ComplexityFactor</p>
-          <p><strong>Hybrid Scaling:</strong> EffectiveUnits = (OccupiedUnits × 0.7) + (TotalUnits × 0.3)</p>
-          <p>This balanced approach gives 70% weight to management complexity (occupied units) and 30% weight to
-            portfolio scale economies (total units), ensuring fair pricing regardless of vacancy rates.</p>
-          <p><strong>Scaling Factor:</strong> Uses dual exponential decay: 3.6×e^(-EffectiveUnits/25) +
-            0.7×e^(-EffectiveUnits/80) + 0.25</p>
+          <h3>2. Hybrid Portfolio-Scale Benefits</h3>
+          <p><strong>Blended Calculation:</strong> 60% individual unit type data + 40% portfolio scale benefits</p>
+          <p><strong>Portfolio Scale Ratio:</strong> √(TotalPortfolioUnits ÷ UnitTypeCount) capped at 1.0</p>
+          <p><strong>Room-Specific Scaling:</strong> Slight variations in occupied/total weight ratios by room type:</p>
+          <div class="scaling-grid">
+            <div class="scaling-item">Single Room: 72%/28%</div>
+            <div class="scaling-item">Bedsitter: 71%/29%</div>
+            <div class="scaling-item">Studio: 70%/30%</div>
+            <div class="scaling-item">One Bedroom: 69%/31%</div>
+            <div class="scaling-item">Two Bedroom: 68%/32%</div>
+            <div class="scaling-item">Three Bedroom+: 67%/33%</div>
+          </div>
         </div>
 
         <div class="methodology-item">
-          <h3>3. Advanced Optimization Features</h3>
-          <p><strong>Room Type Multipliers:</strong> Automatically calculated based on your base prices using the
-            formula: 0.6 + (BasePrice/500), capped at 1.6x for premium units.</p>
-          <p><strong>Occupancy Rewards:</strong> Higher occupancy rates (occupied/total ratio) provide bonus discounts,
-            encouraging efficient property management.</p>
-          <p><strong>Complexity Adjustment:</strong> Accounts for the logarithmic increase in management complexity
-            as occupied units grow, with a floor of 70% to ensure reasonable pricing.</p>
+          <h3>3. Professional-Grade Optimization</h3>
+          <p><strong>Universal Base Fee:</strong> Single adjustable base fee (default KES 65) applies across all
+            unit types with room-specific multipliers for complexity differentiation.</p>
+          <p><strong>Occupancy Rewards:</strong> Enhanced occupancy factor (0.90 + OccupancyRatio × 0.15) provides
+            up to 5% bonus for well-managed properties.</p>
+          <p><strong>Complexity Scaling:</strong> Logarithmic complexity adjustment prevents excessive pricing for
+            large portfolios while maintaining service quality standards.</p>
         </div>
 
         <div class="formula-box">
-          <h4>Universal Mathematical Model</h4>
-          <p><strong>Hybrid Scaling:</strong> EffectiveUnits = (OccupiedUnits × 0.7) + (TotalUnits × 0.3)</p>
-          <p><strong>Adjustable Base Fee:</strong> Single base fee that applies to all unit types</p>
-          <p><strong>Room Multipliers:</strong> Single Room (1.0x), Bedsitter (1.1x), Studio (1.15x), One Bedroom
-            (1.2x), Two Bedroom (1.3x), Three Bedroom+ (1.4x)</p>
-          <p><strong>Scaling Factor:</strong> 3.6×e^(-EffectiveUnits/25) + 0.7×e^(-EffectiveUnits/80) + 0.25</p>
-          <p><strong>Occupancy Bonus:</strong> 0.85 + (OccupancyRatio × 0.25)</p>
-          <p><strong>Complexity Factor:</strong> max(0.7, 1 - ln(OccupiedUnits + 1)/30)</p>
+          <h4>Mathematical Model Architecture</h4>
+          <div class="formula-grid">
+            <div class="formula-section">
+              <h5>Core Calculation</h5>
+              <p><strong>Fee = BaseFee × RoomMultiplier × ScalingFactor × OccupancyFactor × ComplexityFactor</strong>
+              </p>
+            </div>
+            <div class="formula-section">
+              <h5>Portfolio Scale Benefits</h5>
+              <p><strong>BlendedTotal = (UnitTypeTotal × 0.6) + (PortfolioTotal × ScaleRatio × 0.4)</strong></p>
+              <p><strong>ScaleRatio = min(1.0, √(PortfolioUnits ÷ UnitTypeUnits))</strong></p>
+            </div>
+            <div class="formula-section">
+              <h5>Room Multipliers</h5>
+              <p>Single Room (1.0x) • Bedsitter (1.1x) • Studio (1.15x)</p>
+              <p>One Bedroom (1.2x) • Two Bedroom (1.3x) • Three Bedroom+ (1.4x)</p>
+            </div>
+            <div class="formula-section">
+              <h5>Advanced Scaling</h5>
+              <p><strong>Dual Exponential:</strong> 3.6×e^(-EffectiveUnits/25) + 0.7×e^(-EffectiveUnits/80) + 0.25</p>
+              <p><strong>Occupancy Factor:</strong> 0.90 + (OccupancyRatio × 0.15)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="benefits-box">
+          <h4>Key Benefits</h4>
+          <div class="benefits-grid">
+            <div class="benefit-item">
+              <strong>Predictable Pricing</strong>
+              <p>Unit types priced independently - no cross-contamination</p>
+            </div>
+            <div class="benefit-item">
+              <strong>Portfolio Scale Benefits</strong>
+              <p>Larger portfolios receive substantial cost reductions</p>
+            </div>
+            <div class="benefit-item">
+              <strong>Room Type Logic</strong>
+              <p>Pricing reflects actual management complexity</p>
+            </div>
+            <div class="benefit-item">
+              <strong>Zero Vacancy Fees</strong>
+              <p>Pay only for income-generating occupied units</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

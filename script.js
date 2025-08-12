@@ -115,9 +115,29 @@ class LandlordPricingCalculator {
     const roomMultipliers = this.getRoomMultipliers();
     const roomMultiplier = roomMultipliers[unitType] || 1.0;
 
-    // Hybrid scaling: Balance occupied units (management complexity) with total units (portfolio scale)
-    // Formula: EffectiveUnits = occupiedUnits × 0.7 + totalUnits × 0.3
-    const effectiveUnits = occupiedUnits * 0.7 + totalUnits * 0.3;
+    // Hybrid scaling with very slight room-type adjustments: Balance occupied units (management complexity) with total units (portfolio scale)
+    // Base: 0.7 occupied, 0.3 total - with tiny room-type variations
+    let occupiedWeight = 0.7;
+    let totalWeight = 0.3;
+
+    // Very small adjustments based on room type (±0.05 max to avoid price spikes)
+    switch (unitType) {
+      case 'single-room':
+        occupiedWeight = 0.72; totalWeight = 0.28; break;  // Slightly more management focused
+      case 'bedsitter':
+        occupiedWeight = 0.71; totalWeight = 0.29; break;  // Slightly more management focused
+      case 'studio':
+        occupiedWeight = 0.70; totalWeight = 0.30; break;  // Balanced (default)
+      case 'one-bedroom':
+        occupiedWeight = 0.69; totalWeight = 0.31; break;  // Slightly more scale benefit
+      case 'two-bedroom':
+        occupiedWeight = 0.68; totalWeight = 0.32; break;  // Slightly more scale benefit
+      case 'three-bedroom':
+        occupiedWeight = 0.67; totalWeight = 0.33; break;  // Most scale benefit
+    }
+
+    // Formula: EffectiveUnits = occupiedUnits × roomSpecificWeight + totalUnits × roomSpecificWeight
+    const effectiveUnits = occupiedUnits * occupiedWeight + totalUnits * totalWeight;
 
     // Formula: ScalingFactor = A × e^(-effectiveUnits/B) + C × e^(-effectiveUnits/D) + E
     const A = 3.6;   // Increased from 3.2
@@ -188,9 +208,19 @@ class LandlordPricingCalculator {
       const data = portfolio[unitType];
 
       if (data.total > 0) {
-        // Calculate prices using new pricing models
-        const occupiedFee = this.calculateOccupiedPricing(unitType, totalUnits, totalOccupied);
-        const vacantPrice = this.calculateVacantPricing(unitType, totalUnits, totalOccupied);
+        // Hybrid approach: Use unit type data but apply portfolio scale ratio
+        // Calculate portfolio scale factor to moderate pricing
+        const portfolioScaleRatio = Math.min(1.0, Math.sqrt(totalUnits / data.total));
+
+        // Blend individual unit calculation with portfolio benefits
+        // Use 60% individual calculation + 40% portfolio scale benefits
+        const individualTotal = data.total;
+        const individualOccupied = data.occupied;
+        const blendedTotal = (individualTotal * 0.6) + (totalUnits * portfolioScaleRatio * 0.4);
+        const blendedOccupied = (individualOccupied * 0.6) + (totalOccupied * portfolioScaleRatio * 0.4);
+
+        const occupiedFee = this.calculateOccupiedPricing(unitType, blendedTotal, blendedOccupied);
+        const vacantPrice = this.calculateVacantPricing(unitType, blendedTotal, blendedOccupied);
 
         const occupiedTotal = occupiedFee * data.occupied;
         const vacantTotal = vacantPrice * data.vacant;

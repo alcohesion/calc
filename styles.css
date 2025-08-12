@@ -660,3 +660,125 @@ footer {
     opacity: 0.7;
     font-style: italic;
 }
+
+/* Enhanced Methodology Styling */
+.scaling-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.scaling-item {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #0ea5e9;
+}
+
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.formula-section {
+    background: linear-gradient(135deg, #fefefe 0%, #f8fafc 100%);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.formula-section h5 {
+    color: #1e40af;
+    margin: 0 0 8px 0;
+    font-size: 0.95em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.formula-section p {
+    margin: 6px 0;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.benefits-box {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    border: 2px solid #22c55e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.benefits-box h4 {
+    color: #166534;
+    margin: 0 0 16px 0;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.benefit-item {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid #22c55e;
+}
+
+.benefit-item strong {
+    color: #166534;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+.benefit-item p {
+    color: #374151;
+    margin: 0;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+/* Mobile Responsiveness for New Elements */
+@media (max-width: 768px) {
+    .scaling-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 6px;
+    }
+    
+    .scaling-item {
+        padding: 6px 8px;
+        font-size: 0.8em;
+    }
+    
+    .formula-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .formula-section {
+        padding: 12px;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .benefit-item {
+        padding: 12px;
+    }
+}
