@@ -21,35 +21,39 @@
     <section class="methodology">
       <h2>Calculation Methodology</h2>
       <div class="methodology-content">
-        <p>This pricing system calculates monthly charges for landlords based on their property portfolio composition
-          and occupancy rates. The methodology incorporates three key components:</p>
+        <p>This advanced pricing system calculates monthly charges for landlords using a dual pricing structure that
+          treats occupied and vacant units differently, reflecting real-world property management costs and operational
+          complexities.</p>
 
         <div class="methodology-item">
-          <h3>1. Base Unit Fees</h3>
-          <p>Each unit type has a predetermined base fee that reflects the management complexity and market positioning.
-            These fees are adjustable to accommodate different market conditions and service levels.</p>
+          <h3>1. Dual Base Fee Structure</h3>
+          <p><strong>Occupied Units:</strong> Use adjustable base fees that reflect rental market values and management
+            complexity. These fees are customizable to accommodate different market conditions and service levels.</p>
+          <p><strong>Vacant Units:</strong> Use fixed base fees ranging from KES 20-100 based on unit type, reflecting
+            the actual cost of maintaining, marketing, and preparing vacant properties for new tenants.</p>
         </div>
 
         <div class="methodology-item">
-          <h3>2. Portfolio Scaling Fee</h3>
-          <p>A dynamic scaling fee is applied to each unit using a tiered approach that provides significant economies
-            of scale.
-            For small portfolios (1-10 units), the formula is <strong>f₀ / (1 + β × √total_units)</strong>.
-            For medium portfolios (11-50 units), it uses <strong>f₀ / (1 + β × ln(total_units) × 2)</strong>.
-            For large portfolios (50+ units), it applies <strong>f₀ / (1 + β × ln(total_units) × 3)</strong>,
-            where f₀ = 3 and β = 0.1. This tiered approach ensures that larger portfolios benefit from substantial
-            cost reductions per unit, reflecting operational efficiencies and bulk management advantages.</p>
+          <h3>2. Advanced Mathematical Scaling</h3>
+          <p><strong>For Occupied Units:</strong> A sophisticated scaling model using exponential decay and logarithmic
+            functions: <strong>BasePrice + (ServiceFee + EconomyDiscount) × PortfolioEfficiency ×
+              OccupancyBonus</strong>. This provides significant economies of scale for larger portfolios.</p>
+          <p><strong>For Vacant Units:</strong> A simplified scaling model with minimal adjustments to keep costs
+            reasonable: <strong>FixedBaseFee + MinimalScaling(max 5 KES)</strong>. This ensures vacant unit costs remain
+            within the 20-105 KES range regardless of portfolio size.</p>
         </div>
 
         <div class="methodology-item">
-          <h3>3. Vacancy Adjustment</h3>
-          <p>Vacant units incur an additional fixed fee of KES 20 to account for increased marketing efforts, property
-            maintenance during vacancy periods, and revenue optimization activities required to secure new tenants.</p>
+          <h3>3. Portfolio Optimization Features</h3>
+          <p>The system includes occupancy rate bonuses, portfolio efficiency calculations, and economy of scale
+            benefits that reward well-managed properties and larger portfolios. Higher occupancy rates result in lower
+            per-unit costs for the entire portfolio.</p>
         </div>
 
         <div class="formula-box">
-          <h4>Final Unit Fee Calculation</h4>
-          <p><strong>Unit Fee = Base Type Fee + Scaling Fee + Vacancy Adjustment (if applicable)</strong></p>
+          <h4>Final Pricing Structure</h4>
+          <p><strong>Occupied Unit Fee = Adjustable Base Price + Advanced Scaling Model</strong></p>
+          <p><strong>Vacant Unit Fee = Fixed Base Fee (20-100 KES) + Minimal Scaling (≤5 KES)</strong></p>
         </div>
       </div>
     </section>
